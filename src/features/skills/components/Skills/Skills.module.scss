@@ -1,0 +1,19 @@
+@use 'abstracts/variables' as *;
+
+.left {
+  h3 {
+    span {
+      background: rgba($primary, 0.1);
+      border: 1px solid rgba($primary, 0.4);
+    }
+  }
+}
+
+.right {
+  h3 {
+    span {
+      background: rgba($additional-1, 0.1);
+      border: 1px solid rgba($additional-1, 0.4);
+    }
+  }
+}
