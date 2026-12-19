@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test --config=playwright.e2e.config.ts",
     "test:visual": "playwright test --config=playwright.config.ts",
     "i18n:check": "tsx tools/i18n-check.ts",
     "content:check": "tsx tools/content-check.ts",
@@ -23,6 +24,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@next/third-parties": "15.5.31",
     "clsx": "^2.1.1",
     "next": "15.5.31",
     "next-intl": "^4.17.4",

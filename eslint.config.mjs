@@ -55,6 +55,7 @@ const config = [
       'public/**',
       'src/assets/**',
       'playwright.config.*',
+      'playwright.e2e.config.ts',
       'tests/visual/**',
     ],
   },
@@ -320,12 +321,17 @@ const config = [
     },
   },
   {
-    files: ['tests/visual/**/*.{ts,tsx}', '**/*.spec.ts'],
+    files: ['tests/visual/**/*.{ts,tsx}', 'tests/e2e/**/*.{ts,tsx}', '**/*.spec.ts'],
     plugins: {
       playwright,
     },
     rules: {
       ...playwright.configs['flat/recommended'].rules,
+      // Playwright specs are not Vitest unit tests.
+      'vitest/expect-expect': 'off',
+      'vitest/valid-title': 'off',
+      'vitest/valid-expect': 'off',
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expect', 'expectSeoShell'] }],
     },
   },
   {
