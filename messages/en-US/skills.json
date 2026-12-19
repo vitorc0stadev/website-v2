@@ -1,0 +1,11 @@
+{
+  "title": "skills",
+  "devWeb": {
+    "title": "web development",
+    "text": "Languages and tools I have experience with for web development. Creation of landing pages, blogs and e-commerce sites, mostly from scratch, with the help of wireframes and designed screens."
+  },
+  "design": {
+    "title": "design",
+    "text": "Tools for creating screens, flyers, animated videos and everything related to the visual side of the web."
+  }
+}

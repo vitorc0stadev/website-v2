@@ -1,0 +1,39 @@
+{
+  "title": "experiência profissional",
+  "jobs": [
+    {
+      "company": "TotalPass Brasil",
+      "img": "tp.png",
+      "period": "Jan. 2022 - até o momento",
+      "occupation": "Front-End Engineer",
+      "functions": [
+        "• Criação e manutenção de layout de websites;",
+        "• Análise de possíveis projetos para implementação e melhoria dos processos da empresa."
+      ]
+    },
+    {
+      "company": "Nerau CX",
+      "img": "nerau.png",
+      "period": "Out. 2020 - Dez. 2021",
+      "occupation": "Desenvolvedor Front-End",
+      "functions": [
+        "• Desenvolvimento do Front-end de e-commerces para posteriormente serem implementadas as funcionalidades;",
+        "• Integração de Front-end a uma ferramenta de geração de PWA;",
+        "• Criação e implementação de sistemas completos com Vue/Nuxt;",
+        "• Análise de requisitos para implementação de projetos;",
+        "• Manutenção do layout de websites."
+      ]
+    },
+    {
+      "company": "Triad Productivity Solutions",
+      "img": "triad.png",
+      "period": "Ago. 2019 - Abr. 2021",
+      "occupation": "Web Designer",
+      "functions": [
+        "• Codificação e desenvolvimento de telas de websites;",
+        "• Criação de banners, thumbnails e conteúdos visuais para websites;",
+        "• Gerenciamento de conteúdo de plataformas educacionais."
+      ]
+    }
+  ]
+}

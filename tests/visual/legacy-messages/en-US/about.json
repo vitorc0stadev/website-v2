@@ -1,0 +1,8 @@
+{
+  "title": "About me",
+  "description": [
+    "Hello, my name is Vitor, {age} years old, I'm a Front-End developer from the city of São Vicente/SP, I have {years} years of experience in the area. Currently I work at Totalpass, developing and implementing the Front-End of websites. I also work as a freelancer but it's not my focus and I've done some work as a UI Designer too.",
+    "I am a computer technician by ETEC Dra. Ruth Cardoso from São Vicente/SP, it was there that I got to know the world of web development and ended up identifying myself a lot with the area. Since then, I've been deepening and learning more every day."
+  ],
+  "occupation": "Front-end Developer"
+}
