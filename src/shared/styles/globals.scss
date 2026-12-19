@@ -1,0 +1,23 @@
+@use 'abstracts/variables' as *;
+@use 'abstracts/animations';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: theme('fontFamily.sans');
+  background-color: $white-2;
+}
+
+.dark body {
+  background-color: $black;
+}
+
+.home {
+  padding-top: 64px;
+
+  @media (min-width: 1024px) {
+    padding-top: 80px;
+  }
+}

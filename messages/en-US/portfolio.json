@@ -1,0 +1,25 @@
+{
+  "title": "portfolio",
+  "projects": {
+    "imb": {
+      "description": "Requirements gathering, creation of the Front-end part and API integration.",
+      "category": "Professional"
+    },
+    "zinco": {
+      "description": "Front-end creation and integration with a PWA creation tool.",
+      "category": "Professional"
+    },
+    "mv": {
+      "description": "Front-end creation and integration with a PWA creation tool.",
+      "category": "Professional"
+    },
+    "efs": {
+      "description": "Front-end creation and integration with a PWA creation tool.",
+      "category": "Professional"
+    },
+    "scl": {
+      "description": "Front-end creation and integration with a PWA creation tool.",
+      "category": "Professional"
+    }
+  }
+}

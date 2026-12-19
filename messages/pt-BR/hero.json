@@ -1,0 +1,10 @@
+{
+  "presentation": ["olá,", "me chamo Vitor,", "sou Dev Front-end."],
+  "welcome": ["SEJA", "BEM-VINDO"],
+  "contact": "entre em contato",
+  "project": {
+    "title": "Imobille",
+    "description": "Imobiliária em Balneário Camboriú, Itajaí e Praia Brava",
+    "textLink": "acessar"
+  }
+}

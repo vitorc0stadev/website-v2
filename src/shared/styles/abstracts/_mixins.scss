@@ -1,0 +1,3 @@
+@mixin toRem($qtPixel) {
+  font-size: calc($qtPixel / 16) + rem;
+}
