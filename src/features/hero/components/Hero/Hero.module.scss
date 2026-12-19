@@ -1,0 +1,90 @@
+.hero {
+  // Contain decorative overflow on narrow viewports without changing desktop layout.
+  overflow-x: clip;
+}
+
+.left {
+  height: 80vh;
+  height: 80dvh;
+
+  @media (min-width: 1024px) {
+    height: initial;
+  }
+}
+
+.title {
+  p {
+    top: 50%;
+    z-index: -1;
+    transform: translateY(-50%);
+  }
+}
+
+.right {
+  overflow: hidden;
+  background: linear-gradient(100.12deg, #5480f2, rgb(81 126 241 / 80%));
+  border-radius: 0 0 32px 32px;
+  backdrop-filter: blur(10px);
+
+  @media (min-width: 1024px) {
+    position: relative;
+    width: 60%;
+  }
+
+  &::after,
+  &::before {
+    content: '';
+    background: linear-gradient(225deg, #c4c4c4, rgb(196 196 196 / 0%));
+    border-radius: 50%;
+  }
+
+  &::after {
+    position: absolute;
+    top: -60px;
+    right: -80px;
+    width: 160px;
+    height: 160px;
+  }
+
+  &::before {
+    position: absolute;
+    bottom: 20px;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+  }
+}
+
+.rightContent {
+  z-index: 5;
+  max-width: 500px;
+}
+
+.picture {
+  position: relative;
+  padding-top: 56.25%;
+  overflow: hidden;
+  border: 1px solid #fff;
+  border-radius: 10px;
+
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    content: '';
+    background: rgb(0 0 0 / 40%);
+  }
+}
+
+.chevronMotion {
+  animation: moveY10Infinite 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevronMotion {
+    animation: none;
+  }
+}
