@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
 import imbImage from '@/assets/images/projects/imb.jpg';
@@ -19,6 +19,18 @@ const PROJECT_HREF = 'https://imobillenegocios.com.br/';
 
 export async function Hero() {
   const t = await getTranslations('hero');
+  // Use getImageProps + CSS background instead of <Image>: a next/image node inside
+  // `hidden lg:flex` gets an empty src on mobile (sizes 0px / display:none) and hangs
+  // the visual harness waiting on document.images forever.
+  const {
+    props: { src: projectImageSrc },
+  } = getImageProps({
+    src: imbImage,
+    alt: t('project.title'),
+    width: 768,
+    height: 432,
+    sizes: '(max-width: 1440px) 40vw, 500px',
+  });
 
   return (
     <section
@@ -116,19 +128,12 @@ export async function Hero() {
         )}
       >
         <div className={cn(styles.rightContent, 'px-8')}>
-          <AnimateIn
-            as="picture"
-            animation="fadeIn"
-            duration={600}
-            className={cn(styles.picture, 'relative flex w-full items-center')}
-          >
-            <Image
-              src={imbImage}
-              alt={t('project.title')}
-              width={768}
-              height={432}
-              className="absolute left-0 top-0 h-auto w-full"
-              sizes="(max-width: 1023px) 0px, (max-width: 1440px) 40vw, 500px"
+          <AnimateIn animation="fadeIn" duration={600}>
+            <div
+              className={cn(styles.picture, 'relative flex w-full items-center')}
+              style={{ backgroundImage: `url(${projectImageSrc})` }}
+              role="img"
+              aria-label={t('project.title')}
             />
           </AnimateIn>
           <AnimateIn animation="fadeIn" duration={600}>
