@@ -86,7 +86,9 @@ export async function Hero() {
             className={cn(
               buttonStyles.btn,
               buttonStyles.btnBlue,
-              'mb-12 w-full px-4 py-2 text-sm font-semibold sm:w-auto lg:mb-4',
+              // Legacy HTML includes sm:w-auto, but its compiled CSS lets w-full win
+              // at all breakpoints — keep w-full only for pixel parity with the live site.
+              'mb-12 w-full px-4 py-2 text-sm font-semibold lg:mb-4',
             )}
           >
             {t('contact')}
