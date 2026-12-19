@@ -16,12 +16,15 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test --config=playwright.e2e.config.ts",
-    "test:visual": "playwright test --config=playwright.config.ts",
+    "test:visual": "node scripts/run-visual.mjs",
     "i18n:check": "tsx tools/i18n-check.ts",
     "content:check": "tsx tools/content-check.ts",
     "knip": "knip",
     "check": "pnpm lint && pnpm lint:fixtures && pnpm format:check && pnpm lint:styles && pnpm typecheck && pnpm knip && pnpm test && pnpm i18n:check && pnpm content:check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:visual:baseline": "VISUAL_APP=legacy node scripts/run-visual.mjs --update-snapshots",
+    "test:visual:sanity": "VISUAL_APP=legacy node scripts/run-visual.mjs",
+    "legacy:serve": "node scripts/legacy-serve.mjs"
   },
   "dependencies": {
     "@next/third-parties": "15.5.31",
