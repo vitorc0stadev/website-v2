@@ -86,7 +86,7 @@ async function expectSeoShell(
   const jsonLdRaw = await page
     .locator('script[type="application/ld+json"]')
     .first()
-    .evaluate((element) => element.textContent ?? '');
+    .evaluate((element) => (element as HTMLScriptElement).text);
   const jsonLd = JSON.parse(jsonLdRaw) as {
     '@type'?: string;
     name?: string;
