@@ -19,39 +19,84 @@ const baselineUrl = process.env.BASELINE_URL ?? 'http://localhost:8000';
 const visualProjects = [
   {
     name: 'mobile-320x640',
-    use: { viewport: { width: 320, height: 640 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 320, height: 640 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'mobile-360x800',
-    use: { viewport: { width: 360, height: 800 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 360, height: 800 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'mobile-375x812',
-    use: { viewport: { width: 375, height: 812 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 375, height: 812 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'mobile-414x896',
-    use: { viewport: { width: 414, height: 896 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 414, height: 896 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'tablet-640x900',
-    use: { viewport: { width: 640, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 640, height: 900 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'tablet-768x1024',
-    use: { viewport: { width: 768, height: 1024 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 768, height: 1024 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'desktop-1024x900',
-    use: { viewport: { width: 1024, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 1024, height: 900 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'desktop-1280x900',
-    use: { viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 1280, height: 900 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
   {
     name: 'desktop-1440x900',
-    use: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
+    use: {
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: 1,
+      isMobile: false,
+      hasTouch: false,
+    },
   },
 ] as const;
 
@@ -84,12 +129,12 @@ const shouldStartNext =
   !process.env.VISUAL_SKIP_WEBSERVER &&
   (targetUrl.includes('localhost:3000') || targetUrl.includes('127.0.0.1:3000'));
 
-export default defineConfig({
+const config = defineConfig({
   testDir: path.join(__dirname, 'tests/visual'),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  ...(process.env.CI ? { workers: 2 } : {}),
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   timeout: 90_000,
   expect: {
@@ -125,16 +170,20 @@ export default defineConfig({
       use: project.use,
     })),
   ],
-  webServer: shouldStartNext
+  ...(shouldStartNext
     ? {
-        command: 'pnpm build && VISUAL_PARITY=1 pnpm start',
-        url: targetUrl,
-        reuseExistingServer: !process.env.CI,
-        timeout: 300_000,
-        env: {
-          ...process.env,
-          VISUAL_PARITY: '1',
+        webServer: {
+          command: 'pnpm build && VISUAL_PARITY=1 pnpm start',
+          url: targetUrl,
+          reuseExistingServer: !process.env.CI,
+          timeout: 300_000,
+          env: {
+            ...process.env,
+            VISUAL_PARITY: '1',
+          },
         },
       }
-    : undefined,
+    : {}),
 });
+
+export default config;

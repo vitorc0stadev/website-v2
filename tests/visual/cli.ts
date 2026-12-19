@@ -27,25 +27,25 @@ export function parseVisualCli(): {
   const sectionRaw = readArg('section') ?? process.env.VISUAL_SECTION;
   const tierRaw = readArg('tier') ?? process.env.VISUAL_TIER;
 
-  let section: SectionName | undefined;
+  const result: { section?: SectionName; tier?: VisualTier } = {};
+
   if (sectionRaw) {
     if (!SECTION_NAMES.includes(sectionRaw as SectionName)) {
       throw new Error(
         `Unknown --section=${sectionRaw}. Expected one of: ${SECTION_NAMES.join(', ')}`,
       );
     }
-    section = sectionRaw as SectionName;
+    result.section = sectionRaw as SectionName;
   }
 
-  let tier: VisualTier | undefined;
   if (tierRaw) {
     if (!TIER_VALUES.includes(tierRaw as VisualTier)) {
       throw new Error(`Unknown --tier=${tierRaw}. Expected one of: ${TIER_VALUES.join(', ')}`);
     }
-    tier = tierRaw as VisualTier;
+    result.tier = tierRaw as VisualTier;
   }
 
-  return { section, tier };
+  return result;
 }
 
 export function projectMatchesTier(projectName: string, tier?: VisualTier): boolean {
