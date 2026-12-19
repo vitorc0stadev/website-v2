@@ -31,7 +31,7 @@ pnpm test:visual -- --section=hero --tier=mobile
 | `TARGET_URL` | `http://localhost:3000` | Next app origin |
 | `VISUAL_APP` | `next` (or `legacy` for baseline/sanity scripts) | Which selectors + URL mapping to use |
 | `VISUAL_PARITY` | unset | Next-only: load `tests/visual/legacy-messages/` (issue #1) |
-| `VISUAL_SKIP_WEBSERVER` | unset | Skip Playwright `webServer` when Next is already running |
+| `VISUAL_SKIP_WEBSERVER` | unset | Skip Playwright `webServer` (CI starts Next itself) |
 
 ### Local legacy server
 
@@ -101,7 +101,7 @@ Baselines live in `tests/visual/baseline/` via `snapshotPathTemplate`. Naming:
 
 ## Interpreting diffs
 
-On failure Playwright writes expected / actual / diff under `test-results/`. Visual tests are run locally (not in GitHub Actions); open `playwright-report/` after a failed run.
+On failure Playwright writes expected / actual / diff under `test-results/`. CI uploads `test-results/` + `playwright-report/`.
 
 - **Layout drift** → fix in the feature PR; do not “improve” the legacy look
 - **Content drift** → ensure `VISUAL_PARITY=1` on Next (legacy-messages)
