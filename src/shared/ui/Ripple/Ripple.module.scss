@@ -1,0 +1,28 @@
+\ .root {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  pointer-events: none;
+  background-color: currentcolor;
+  border-radius: 50%;
+  opacity: 0.2;
+  transform: scale(0);
+  animation: ripple 0.4s ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    opacity: 0.1;
+    transform: scale(2.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple {
+    display: none;
+    animation: none;
+  }
+}

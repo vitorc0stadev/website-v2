@@ -1,0 +1,19 @@
+@use '../../styles/abstracts/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background-color 300ms ease;
+}
+
+.btnBlue {
+  color: #fff;
+  background-color: $primary;
+
+  &:hover {
+    background-color: $primary-light;
+  }
+}
