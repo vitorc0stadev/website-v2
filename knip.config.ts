@@ -15,7 +15,14 @@ const config: KnipConfig = {
     'next.config.ts',
   ],
   project: ['src/**/*.{ts,tsx}', 'tools/**/*.{ts,mjs}'],
-  ignore: ['legacy/**', 'tools/lint-fixtures/**', 'tests/visual/**', 'playwright.config.*'],
+  ignore: [
+    'legacy/**',
+    'tools/lint-fixtures/**',
+    'tests/visual/**',
+    'tests/e2e/**',
+    'playwright.config.*',
+    'playwright.e2e.config.ts',
+  ],
   ignoreDependencies: [
     '@playwright/test',
     '@testing-library/user-event',
