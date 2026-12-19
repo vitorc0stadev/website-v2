@@ -1,0 +1,40 @@
+.projects {
+  // Reveal wraps each card; grid sizing must target those flex children
+  // so nth-child margins match the legacy .project rules.
+  > * {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .projects {
+    > * {
+      width: calc(100% / 2 - 8px);
+
+      &:nth-child(1),
+      &:nth-child(3),
+      &:nth-child(5) {
+        margin-right: 16px;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects {
+    > * {
+      width: calc(100% / 3 - 8px);
+
+      &:nth-child(1),
+      &:nth-child(3) {
+        margin-right: 0;
+      }
+
+      &:nth-child(2),
+      &:nth-child(5) {
+        margin-right: 12px;
+        margin-left: 12px;
+      }
+    }
+  }
+}

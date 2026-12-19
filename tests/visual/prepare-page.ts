@@ -11,6 +11,17 @@ const DISABLE_MOTION_CSS = `
 }
 `;
 
+// Fixed legacy header paints over section screenshots after scrollIntoView
+// (especially short mobile viewports). Hero/About baselines already exclude it;
+// hide it for section captures so Portfolio and later sections stay consistent.
+const HIDE_FIXED_HEADER_CSS = `
+header.header,
+[data-testid="site-header"] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+`;
+
 export type ColorScheme = 'light' | 'dark';
 
 export async function preparePage(
@@ -20,9 +31,11 @@ export async function preparePage(
     locale: LocaleCode;
     colorScheme: ColorScheme;
     baseURL: string;
+    /** Keep the fixed site header visible (header section / interaction tests). */
+    keepHeader?: boolean;
   },
 ): Promise<void> {
-  const { app, locale, colorScheme, baseURL } = options;
+  const { app, locale, colorScheme, baseURL, keepHeader = false } = options;
 
   await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 
@@ -63,6 +76,9 @@ export async function preparePage(
   await page.waitForTimeout(3000);
 
   await page.addStyleTag({ content: DISABLE_MOTION_CSS });
+  if (!keepHeader) {
+    await page.addStyleTag({ content: HIDE_FIXED_HEADER_CSS });
+  }
 
   await page.evaluate(async () => {
     if (document.fonts?.ready) {
