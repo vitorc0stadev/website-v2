@@ -1,0 +1,58 @@
+.card {
+  $radius: 4px;
+
+  &.top {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+    border-radius: $radius $radius 0 0;
+  }
+
+  &.middle {
+    border-bottom-style: solid;
+    border-bottom-width: 1px;
+  }
+
+  &.bottom {
+    border-radius: 0 0 $radius $radius;
+  }
+}
+
+.left {
+  width: 100%;
+
+  picture {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-style: solid;
+    border-width: 1px;
+
+    :global(img) {
+      width: 48px;
+      max-width: none;
+      height: 48px;
+    }
+  }
+}
+
+.right {
+  ul {
+    li {
+      &:not(:last-child) {
+        margin-bottom: 12px;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .left {
+    width: 300px;
+    min-width: 300px;
+
+    picture {
+      width: 48px;
+      height: 48px;
+    }
+  }
+}
