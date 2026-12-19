@@ -1,0 +1,23 @@
+.card {
+  max-width: 56px;
+
+  img {
+    min-width: 24px;
+  }
+
+  .label {
+    visibility: hidden;
+    max-width: 0;
+    opacity: 0;
+  }
+
+  &:hover {
+    max-width: 999px;
+
+    .label {
+      visibility: visible;
+      max-width: 999px;
+      opacity: 1;
+    }
+  }
+}

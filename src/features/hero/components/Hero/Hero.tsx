@@ -10,9 +10,6 @@ import { ArrowRightIcon } from '@/shared/ui/icons/ArrowRightIcon/ArrowRightIcon'
 import { ChevronDownIcon } from '@/shared/ui/icons/ChevronDownIcon/ChevronDownIcon';
 import { Ripple } from '@/shared/ui/Ripple/Ripple';
 
-// Co-located CSS module: boundaries classifies *.module.scss as `feature`, which
-// feature-public cannot import without a foundation allowlist update.
-// eslint-disable-next-line boundaries/element-types -- see comment above
 import styles from './Hero.module.scss';
 
 const PROJECT_HREF = 'https://imobillenegocios.com.br/';
