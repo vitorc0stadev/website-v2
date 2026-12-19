@@ -45,7 +45,10 @@ for (const locale of LOCALES) {
   for (const theme of THEMES) {
     test.describe(`states ${theme} ${locale}`, () => {
       test('drawer-open', async ({ page }, testInfo) => {
-        test.skip(!drawerViewport(testInfo.project.name), 'drawer only on mobile viewports and 768');
+        test.skip(
+          !drawerViewport(testInfo.project.name),
+          'drawer only on mobile viewports and 768',
+        );
         if (sectionFilter && sectionFilter !== 'header') {
           test.skip(true, `filtered to section=${sectionFilter}`);
         }

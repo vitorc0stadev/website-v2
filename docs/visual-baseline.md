@@ -25,13 +25,13 @@ pnpm test:visual -- --section=hero --tier=mobile
 
 ### Environment variables
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `BASELINE_URL` | `http://localhost:8000` | Legacy app origin |
-| `TARGET_URL` | `http://localhost:3000` | Next app origin |
-| `VISUAL_APP` | `next` (or `legacy` for baseline/sanity scripts) | Which selectors + URL mapping to use |
-| `VISUAL_PARITY` | unset | Next-only: load `tests/visual/legacy-messages/` (issue #1) |
-| `VISUAL_SKIP_WEBSERVER` | unset | Skip Playwright `webServer` (CI starts Next itself) |
+| Variable                | Default                                          | Meaning                                                    |
+| ----------------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| `BASELINE_URL`          | `http://localhost:8000`                          | Legacy app origin                                          |
+| `TARGET_URL`            | `http://localhost:3000`                          | Next app origin                                            |
+| `VISUAL_APP`            | `next` (or `legacy` for baseline/sanity scripts) | Which selectors + URL mapping to use                       |
+| `VISUAL_PARITY`         | unset                                            | Next-only: load `tests/visual/legacy-messages/` (issue #1) |
+| `VISUAL_SKIP_WEBSERVER` | unset                                            | Skip Playwright `webServer` (CI starts Next itself)        |
 
 ### Local legacy server
 
@@ -47,10 +47,10 @@ Nuxt 2 needs Node 16, or Node ≥ 17 with `NODE_OPTIONS=--openssl-legacy-provide
 
 ## URL mapping
 
-| Locale | Legacy path | Next path |
-| --- | --- | --- |
-| `en-US` | `/en` | `/` |
-| `pt-BR` | `/` | `/pt-BR` |
+| Locale  | Legacy path | Next path |
+| ------- | ----------- | --------- |
+| `en-US` | `/en`       | `/`       |
+| `pt-BR` | `/`         | `/pt-BR`  |
 
 Snapshot file names always use `en-US` / `pt-BR`. Helper: `tests/visual/urls.ts` → `urlFor(app, locale)`.
 
@@ -83,7 +83,9 @@ Placeholders: if the Next root node has `data-placeholder="true"`, that case is 
 5. Inject identical freeze CSS on both apps:
 
 ```css
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   animation: none !important;
   transition: none !important;
   caret-color: transparent !important;
@@ -115,6 +117,7 @@ On failure Playwright writes expected / actual / diff under `test-results/`. CI 
 Scanned against `https://www.vitorcosta.dev` across all visual viewports × themes × locales during issue #2:
 
 <!-- KNOWN_OVERFLOW_START -->
+
 **None.** `document.documentElement.scrollWidth <= window.innerWidth` held for every case.
 <!-- KNOWN_OVERFLOW_END -->
 

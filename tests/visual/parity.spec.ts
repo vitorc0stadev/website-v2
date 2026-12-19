@@ -10,7 +10,9 @@ import { preparePage } from './prepare-page';
  * Against the legacy app this is always true (literal content).
  */
 test.describe('visual parity content', () => {
-  test('About en-US contains "21 years old" and footer ends with "| 2022"', async ({ page }, testInfo) => {
+  test('About en-US contains "21 years old" and footer ends with "| 2022"', async ({
+    page,
+  }, testInfo) => {
     test.skip(
       testInfo.project.name !== 'desktop-1280x900',
       'parity content check runs once on desktop-1280x900',

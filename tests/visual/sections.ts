@@ -1,13 +1,7 @@
 import type { AppKind } from './urls';
 
 export type SectionName =
-  | 'header'
-  | 'hero'
-  | 'about'
-  | 'skills'
-  | 'portfolio'
-  | 'experience'
-  | 'footer';
+  'header' | 'hero' | 'about' | 'skills' | 'portfolio' | 'experience' | 'footer';
 
 export type SectionSelectors = Record<AppKind, string>;
 
