@@ -102,7 +102,7 @@ const config = [
         { type: 'middleware', pattern: 'src/middleware.ts', mode: 'full' },
         { type: 'i18n', pattern: 'src/i18n/*' },
         { type: 'widget', pattern: 'src/widgets/*' },
-        { type: 'feature', pattern: 'src/features/*' },
+        { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
         { type: 'shared', pattern: 'src/shared/*' },
         {
           type: 'feature-public',
@@ -115,7 +115,19 @@ const config = [
       tailwindcss: {
         callees: ['cn'],
         config: 'tailwind.config.ts',
-        whitelist: ['home', 'btn', 'btnBlue', 'btn-blue', 'dark'],
+        whitelist: [
+          'home',
+          'btn',
+          'btnBlue',
+          'btn-blue',
+          'dark',
+          // Legacy About section hooks (visual selectors + BEM leftovers).
+          'about',
+          'about__infos',
+          'about-__social',
+          'about-card',
+          'hero',
+        ],
       },
     },
     plugins: {
@@ -259,8 +271,45 @@ const config = [
               allow: ['feature-public', 'shared', 'i18n'],
             },
             {
-              from: ['feature', 'feature-public'],
-              allow: ['shared', 'i18n'],
+              // Same-feature composition: public components may import siblings and
+              // co-located modules (e.g. *.module.scss typed as `feature`).
+              // Cross-feature imports stay forbidden via feature capture match.
+              from: { type: 'feature-public' },
+              allow: [
+                { to: { type: 'shared' } },
+                { to: { type: 'i18n' } },
+                {
+                  to: {
+                    type: 'feature-public',
+                    captured: { feature: '{{ from.element.captured.feature }}' },
+                  },
+                },
+                {
+                  to: {
+                    type: 'feature',
+                    captured: { feature: '{{ from.element.captured.feature }}' },
+                  },
+                },
+              ],
+            },
+            {
+              from: { type: 'feature' },
+              allow: [
+                { to: { type: 'shared' } },
+                { to: { type: 'i18n' } },
+                {
+                  to: {
+                    type: 'feature',
+                    captured: { feature: '{{ from.element.captured.feature }}' },
+                  },
+                },
+                {
+                  to: {
+                    type: 'feature-public',
+                    captured: { feature: '{{ from.element.captured.feature }}' },
+                  },
+                },
+              ],
             },
             {
               from: ['shared'],
@@ -341,11 +390,12 @@ const config = [
     },
   },
   {
-    files: ['src/types/intl.d.ts'],
+    files: ['src/types/intl.d.ts', 'src/types/assets.d.ts'],
     rules: {
       '@typescript-eslint/consistent-type-definitions': 'off',
       '@typescript-eslint/consistent-type-imports': 'off',
       '@typescript-eslint/no-empty-object-type': 'off',
+      'import-x/no-default-export': 'off',
     },
   },
   {
