@@ -1,0 +1,14 @@
+@import "abstracts/animations";
+@import "abstracts/mixins";
+
+@import "components/button";
+
+@layer base {
+  body {
+    background: $white-2;
+  }
+
+  .dark body {
+    background: $black;
+  }
+}

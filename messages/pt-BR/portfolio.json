@@ -1,0 +1,25 @@
+{
+  "title": "portfólio",
+  "projects": {
+    "imb": {
+      "description": "Levantamento de requisitos, criação da parte de Front-end e integração com API.",
+      "category": "Profissional"
+    },
+    "zinco": {
+      "description": "Criação da parte de Front-end e integração com ferramenta de criação de PWA.",
+      "category": "Profissional"
+    },
+    "mv": {
+      "description": "Criação da parte de Front-end e integração com ferramenta de criação de PWA.",
+      "category": "Profissional"
+    },
+    "efs": {
+      "description": "Criação da parte de Front-end e integração com ferramenta de criação de PWA.",
+      "category": "Profissional"
+    },
+    "scl": {
+      "description": "Criação da parte de Front-end e integração com ferramenta de criação de PWA.",
+      "category": "Profissional"
+    }
+  }
+}
