@@ -2,9 +2,6 @@ import Image, { type StaticImageData } from 'next/image';
 
 import { cn } from '@/shared/lib/cn';
 
-// Co-located CSS module: boundaries classifies *.module.scss as `feature`, which
-// feature-public cannot import without a foundation allowlist update.
-// eslint-disable-next-line boundaries/element-types -- see comment above
 import styles from './SkillCard.module.scss';
 
 import type { CSSProperties } from 'react';

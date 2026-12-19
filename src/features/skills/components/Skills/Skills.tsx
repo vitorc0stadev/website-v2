@@ -1,16 +1,12 @@
 import { getTranslations } from 'next-intl/server';
 
-// Same-feature co-located imports (boundaries disallow feature-public → feature*).
-import { SkillCard } from '@/features/skills/components/SkillCard/SkillCard'; // eslint-disable-line boundaries/element-types -- SkillCard
-import { DESIGN_SKILLS, DEV_WEB_SKILLS } from '@/features/skills/model/skills'; // eslint-disable-line boundaries/element-types -- model
+import { SkillCard } from '@/features/skills/components/SkillCard/SkillCard';
+import { DESIGN_SKILLS, DEV_WEB_SKILLS } from '@/features/skills/model/skills';
 import { cn } from '@/shared/lib/cn';
 import { CodeIcon } from '@/shared/ui/icons/CodeIcon/CodeIcon';
 import { PhotographIcon } from '@/shared/ui/icons/PhotographIcon/PhotographIcon';
 import { Reveal } from '@/shared/ui/Reveal/Reveal';
 
-// Co-located CSS module: boundaries classifies *.module.scss as `feature`, which
-// feature-public cannot import without a foundation allowlist update.
-// eslint-disable-next-line boundaries/element-types -- see comment above
 import styles from './Skills.module.scss';
 
 export async function Skills() {
