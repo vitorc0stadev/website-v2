@@ -55,7 +55,7 @@ for (const locale of LOCALES) {
 
         const app = visualApp();
         const baseURL = baseUrlForApp(app);
-        await preparePage(page, { app, locale, colorScheme: theme, baseURL });
+        await preparePage(page, { app, locale, colorScheme: theme, baseURL, keepHeader: true });
 
         const header = page.locator(SECTIONS.header[app]).first();
         if (app === 'next' && (await isPlaceholder(header))) {
@@ -81,7 +81,7 @@ for (const locale of LOCALES) {
 
         const app = visualApp();
         const baseURL = baseUrlForApp(app);
-        await preparePage(page, { app, locale, colorScheme: theme, baseURL });
+        await preparePage(page, { app, locale, colorScheme: theme, baseURL, keepHeader: true });
 
         const header = page.locator(SECTIONS.header[app]).first();
         if (app === 'next' && (await isPlaceholder(header))) {

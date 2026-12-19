@@ -17,6 +17,7 @@ test.describe('mobile-touch interactions', () => {
       locale: 'en-US',
       colorScheme: 'light',
       baseURL,
+      keepHeader: true,
     });
 
     const header = page.locator(SECTIONS.header[app]).first();
@@ -40,6 +41,7 @@ test.describe('mobile-touch interactions', () => {
       locale: 'en-US',
       colorScheme: 'light',
       baseURL,
+      keepHeader: true,
     });
 
     const header = page.locator(SECTIONS.header[app]).first();
