@@ -1,0 +1,18 @@
+{
+  "name": "website-v2",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "legacy:serve": "node scripts/legacy-serve.mjs",
+    "test:visual": "node scripts/run-visual.mjs",
+    "test:visual:baseline": "VISUAL_APP=legacy node scripts/run-visual.mjs --update-snapshots",
+    "test:visual:sanity": "VISUAL_APP=legacy node scripts/run-visual.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "typescript": "^5.7.2"
+  }
+}
